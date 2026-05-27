@@ -1,11 +1,18 @@
 /*
-阿里云社区 QX 抓 Cookie 专用脚本
+new Env('阿里云社区');
+@Author: Leiyiyan / patched for QX capture
 
-QX 重写示例:
-^https?:\/\/developer\.aliyun\.com\/developer\/api\/(?:my\/user\/getUser|my\/score\/getUserScore|score\/pending\/getUserTotalPendingScore) url script-request-header https://raw.githubusercontent.com/<your_repo>/<path>/aliyun_web_cookie_capture_qx.js
+@Description:
+阿里云社区 QX 抓 Cookie 专用脚本，仅用于获取 aliyunWeb_data。
 
-变量名:
-aliyunWeb_data
+变量名: aliyunWeb_data(Cookie)
+
+[Script]
+http-request ^https?:\/\/developer\.aliyun\.com\/developer\/api\/(?:my\/user\/getUser|my\/score\/getUserScore|score\/pending\/getUserTotalPendingScore) script-path=https://raw.githubusercontent.com/coisinilily/codex_PC/main/aliyun_web_cookie_capture_qx.js, timeout=60, tag=阿里云Web Cookie
+cron "0 7,13 * * *" script-path=https://raw.githubusercontent.com/leiyiyan/resource/main/script/aliyun_web/aliyun_web.js, tag=阿里云社区日常任务
+
+[MITM]
+hostname = developer.aliyun.com
 */
 
 const ckName = "aliyunWeb_data";
